@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English for Teachers – Giao tiếp song ngữ</title>
+<style>
+:root{--navy:#183b56;--blue:#2563eb;--cyan:#eaf5ff;--ink:#172b4d;--muted:#64748b;--line:#e2e8f0;--bg:#f4f7fb;--green:#0f766e}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,"Segoe UI",Arial,sans-serif;line-height:1.55}
+header{background:linear-gradient(120deg,#12334d,#2563a6);color:#fff;padding:28px 20px 30px}
+.hero{max-width:1180px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.kicker{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#bfdbfe;font-weight:700}
+h1{font-size:clamp(25px,4vw,38px);line-height:1.15;margin:8px 0}
+header p{margin:8px 0 0;color:#e0efff;max-width:700px}
+.hero-mark{font-size:56px;opacity:.95}
+.wrap{max-width:1180px;margin:22px auto;padding:0 18px}
+.toolbar{display:grid;grid-template-columns:minmax(220px,1fr) 190px 190px;gap:10px;background:#fff;border:1px solid var(--line);padding:14px;border-radius:16px;box-shadow:0 5px 18px #0f172a0a}
+input,select{width:100%;padding:12px 13px;border:1px solid #d5deea;border-radius:10px;font:inherit;background:#fff;color:var(--ink);outline:none}
+input:focus,select:focus{border-color:var(--blue);box-shadow:0 0 0 3px #2563eb18}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:9px 14px;font-size:13px;color:var(--muted)}
+.stat strong{color:var(--ink);font-size:16px;margin-right:5px}
+.layout{display:grid;grid-template-columns:270px minmax(0,1fr);gap:18px;align-items:start}
+.sidebar,.panel{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 5px 18px #0f172a08}
+.sidebar{padding:12px;position:sticky;top:12px}
+.side-title{font-size:12px;font-weight:800;color:var(--muted);letter-spacing:1px;padding:8px 10px;text-transform:uppercase}
+.topic-btn{width:100%;border:0;background:transparent;text-align:left;padding:10px;border-radius:10px;display:flex;gap:10px;align-items:center;color:#334155;cursor:pointer;font:inherit}
+.topic-btn:hover{background:#f1f6fc}.topic-btn.active{background:#eaf3ff;color:#174ea6;font-weight:700}
+.topic-num{width:28px;height:28px;border-radius:9px;background:#edf2f7;display:grid;place-items:center;font-size:12px;flex:none}
+.topic-btn.active .topic-num{background:#2563eb;color:white}
+.panel{padding:20px;min-height:400px}
+.panel-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;border-bottom:1px solid var(--line);padding-bottom:15px;margin-bottom:14px}
+.panel-head h2{font-size:22px;margin:0 0 2px}.sub{color:var(--muted);font-size:13px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+button{font:inherit;cursor:pointer}
+.btn{border:1px solid #d6e0ec;background:#fff;color:#23415e;padding:9px 12px;border-radius:10px;font-weight:650;font-size:13px}
+.btn:hover{background:#f4f8fc}.btn.primary{background:var(--blue);color:#fff;border-color:var(--blue)}.btn.primary:hover{background:#1d4ed8}
+.phrase{border:1px solid var(--line);border-radius:13px;padding:14px;margin:10px 0;transition:.15s}
+.phrase:hover{border-color:#b8ccec;box-shadow:0 4px 12px #1e3a8a0b}
+.phrase.learned{background:#f0fdfa;border-color:#99d9cf}
+.phrase-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.en{font-size:16px;font-weight:750;color:#153b5a;margin:0 0 5px}
+.vi{margin:0;color:#52657a;font-size:14px}
+.phrase-tools{display:flex;gap:7px;align-items:center;flex:none}
+.icon-btn{border:0;background:#eaf3ff;color:#1d4ed8;border-radius:10px;padding:9px 11px;font-weight:700}
+.icon-btn:hover{background:#dbeafe}.icon-btn.playing{background:#d1fae5;color:#047857}
+.learn-check{display:flex;align-items:center;gap:6px;font-size:12px;color:#64748b;white-space:nowrap}
+.learn-check input{width:16px;height:16px;accent-color:#0f766e}
+.empty{padding:35px;text-align:center;color:var(--muted)}
+.practice{margin-top:18px;background:#f8fbff;border:1px solid #dbeafe;border-radius:14px;padding:16px}
+.practice h3{margin:0 0 8px;font-size:16px}.practice p{margin:5px 0;color:#52657a;font-size:13px}
+.quiz-answer{display:none;margin-top:10px;padding:12px;background:#fff;border-radius:10px;border:1px dashed #b9cbe2}
+footer{text-align:center;color:#8291a5;font-size:12px;padding:25px 10px}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.sidebar{position:static;display:flex;overflow:auto;gap:4px}.side-title{display:none}.topic-btn{min-width:max-content;width:auto}.toolbar{grid-template-columns:1fr 1fr}.toolbar input{grid-column:1/-1}.hero-mark{display:none}.panel{padding:15px}}
+@media(max-width:520px){.toolbar{grid-template-columns:1fr}.toolbar input{grid-column:auto}.panel-head{display:block}.actions{margin-top:12px}.phrase-top{display:block}.phrase-tools{margin-top:10px;justify-content:flex-start}.en{font-size:15px}}
+</style>
+</head>
+<body>
+<header><div class="hero"><div><div class="kicker">Tài liệu bồi dưỡng giáo viên</div><h1>ENGLISH FOR TEACHERS</h1><p>Học câu giao tiếp tiếng Anh trong lớp học – nghe, luyện tập và ghi nhớ cùng bản dịch tiếng Việt.</p></div><div class="hero-mark" aria-hidden="true">📘</div></div></header>
+<main class="wrap">
+<div class="toolbar">
+<input id="search" type="search" placeholder="🔎 Tìm câu tiếng Anh hoặc tiếng Việt..." aria-label="Tìm kiếm">
+<select id="voice"><option value="en-US">Giọng đọc Anh - Mỹ</option><option value="en-GB">Giọng đọc Anh - Anh</option></select>
+<select id="speed"><option value="0.75">Tốc độ chậm (0.75x)</option><option value="0.9">Tốc độ vừa chậm (0.9x)</option><option value="1" selected>Tốc độ bình thường (1x)</option><option value="1.15">Tốc độ nhanh (1.15x)</option></select>
+</div>
+<div class="stats">
+<div class="stat"><strong id="totalCount">0</strong> câu trong tài liệu</div>
+<div class="stat"><strong id="learnedCount">0</strong> câu đã đánh dấu học</div>
+<div class="stat"><strong id="topicCount">10</strong> chủ đề</div>
+</div>
+<div class="layout">
+<aside class="sidebar"><div class="side-title">Danh sách chủ đề</div><div id="topicList"></div></aside>
+<section class="panel">
+<div class="panel-head"><div><h2 id="topicTitle">Tất cả chủ đề</h2><div class="sub" id="topicSubtitle">Chọn một chủ đề để bắt đầu học</div></div>
+<div class="actions"><button class="btn primary" id="playTopic">▶ Nghe chủ đề</button><button class="btn" id="stopAudio">■ Dừng đọc</button></div></div>
+<div id="phraseList"></div>
+<div class="practice" id="practice">
+<h3>🎯 Tự kiểm tra ghi nhớ</h3><p>Ẩn bản dịch tiếng Việt để tự nhớ nghĩa của câu tiếng Anh.</p>
+<button class="btn" id="toggleQuiz">Ẩn/hiện bản dịch</button>
+<button class="btn" id="randomPhrase">Câu ngẫu nhiên</button>
+<div class="quiz-answer" id="quizAnswer">Hãy chọn một câu trong danh sách để luyện tập nhé.</div>
+</div>
+</section>
+</div>
+</main>
+<footer>Website học tập song ngữ dành cho giáo viên · Nội dung dựa trên tài liệu Word được cung cấp</footer>
+<script>
+const topics = [{"title": "Chào hỏi", "subtitle": "Greetings", "items": [["Good morning/ afternoon class!", "Cô/ Thầy chào cả lớp!"], ["Good morning/ afternoon teacher!", "Chúng em chào cô/ thầy ạ!"], ["How are you today?", "Hôm nay các em thế nào?"], ["I am fine/so so/very well. Thank you.", "Em khỏe/bình thường/rất khỏe. Cảm ơn."]]}, {"title": "Điểm danh", "subtitle": "Checking Attendance", "items": [["Who is absent today?", "Có bạn nào vắng mặt hôm nay không?"], ["Nobody is absent today", "Dạ không có ai vắng mặt hôm nay hết ạ."], ["Nam is absent today", "Dạ có bạn Nam vắng mặt ạ."], ["Nam and Hoa are absent today", "Dạ có bạn Nam và Hoa vắng mặt ạ."]]}, {"title": "Hỏi về lịch trực nhật", "subtitle": "Asking for being on duty", "items": [["Who is on duty today?", "Hôm nay bạn nào trực nhật nhỉ?"], ["I’m on duty today", "Dạ là em trực nhật hôm nay ạ"], ["Mai and An are on duty today", "Dạ là bạn Mai và An trực nhật hôm nay ạ"]]}, {"title": "Hỏi về thời khóa biểu, bài học", "subtitle": "Asking about timetable and lessons", "items": [["What’s the homework for today?", "Bài tập hôm nay là gì vậy?"], ["We have to read chapter 5 of the history textbook and answer the questions at the end.", "Chúng ta phải đọc chương 5 trong sách giáo khoa Lịch sử và trả lời mấy câu hỏi phía cuối."], ["Do you have the new schedule/ timetable?", "Bạn có thời khóa biểu mới không?"], ["Yes, it’s in my bag. Do you need one?", "Có, nó nằm trong cặp mình á. Bạn có cần không?"]]}, {"title": "Mệnh lệnh, yêu cầu trong lớp", "subtitle": "Classroom instructions", "items": [["Nga, please!", "Nga!"], ["Sit down, please!", "Cả lớp ngồi xuống nào!"], ["Stand up, please!", "Cả lớp đứng lên nào"], ["Give out the books, please.", "Lấy sách ra nào các em"], ["Open your books, please.", "Mở sách ra nào các em"], ["Close your books, please.", "Đóng sách lại nào các em."], ["Turn to page 54", "Mở đến trang 54 nào"], ["Turn back to page 53", "Mở lại trang số 53 nào"], ["Look at exercise 2 on page 20", "Nhìn bài tập 2, trang 20 nào"], ["Have a look at the dialog on page 21.", "Hãy nhìn vào đoạn hội thoại ở trang 21 nào các em"], ["Let’s read the text aloud.", "Các em hãy đọc to bài lên nào."], ["Time’s up, stop working now", "Hết giờ rồi, các em dừng làm bài nào"], ["Put your pens down", "Các em để hết bút xuống nào"], ["Don’t be quiet now, be active, class", "Đừng yên lặng lúc này, hãy năng động lên nào cả lớp"], ["Answer it, somebody", "Bạn nào trả lời câu hỏi này cho cô/ thầy xem nào."], ["You answer it, Lan.", "Lan, trả lời đi em"], ["Don’t open your book, please", "Đừng mở sách ra các em nhé"], ["Listen and repeat after me", "Các em hãy nghe và đọc lại sau thầy/ cô nhé."], ["Keep quiet/silent, please!", "Giữ im lặng nào cả lớp!"], ["Do the exercise number 3", "Làm bài tập số 3"], ["Have/ Take a break.", "Nghỉ giải lao nào các em"], ["Don’t sleep in class!", "Đừng ngủ trong lớp nhé các em!"], ["Don’t talk in class!", "Đừng ngủ trong lớp nhé các em!"], ["Be quiet, please!", "Giữ trật tự nào cả lớp!"], ["Discuss it with your partner", "Hãy thảo luận với bạn của mình nào"], ["Work together with your friend", "Hãy Làm việc cùng với bạn của mình nào"], ["Work in pairs", "Các bạn hãy làm việc theo cặp nào."], ["Get into groups of 5", "Hãy làm việc chung theo nhóm 5 người nhé."], ["Come out to board, please", "Mời em lên bảng nào."], ["Everyone, look at the board, please", "Các em, nhìn lên bảng nào."], ["Hurry up so that we can start the lesson", "Nhanh lên nào để chúng ta có thể bắt đầu lớp học."], ["I’m waiting for you to be quiet/ I’m waiting for you quiet", "Thầy/ Cô đang chờ các em yên lặng (để bắt đầu lớp học)."], ["Is everybody ready to start?", "Các em đã sẵn sàng để bắt đầu chưa?"], ["Let’s start now", "Chúng ta bắt đầu học thôi."], ["I think we can start now.", "Thầy/ Cô nghĩ chúng ta có thể bắt đầu bài học ngay bây giờ."]]}, {"title": "Động viên, khích lệ học sinh", "subtitle": "Encouragement and praise", "items": [["That’s almost/ nearly right, try again", "Gần đúng rồi, hãy làm lại lần nữa nào"], ["Not quite right, try again", "Chưa đúng lắm, em hãy làm lại lần nữa nào"], ["Very good", "Rất tốt."], ["Well done", "Giỏi lắm!"], ["Nice work/good job", "Tốt lắm."], ["Try much more", "Cố gắng hơn nữa nhé."], ["Keep up the good work.", "Tiếp tục giữ vững phong độ tốt như vậy nhé."], ["That’s a good effort.", "Đó là sự nỗ lực tuyệt vời."], ["That’s a real improvement", "Đó là sự tiến bộ thực sự."], ["You’re on the right lines", "Em đang đi đúng hướng rồi đó"], ["Keep up trying", "Tiếp tục cố gắng nhé"], ["Try your best!", "Hãy làm hết sức nào!"]]}, {"title": "Kết thúc bài học và ra về", "subtitle": "Ending the lesson", "items": [["End of lesson", "Kết thúc bài học rồi"], ["I make it almost time. We’ll have to stop here", "Đã hết giờ học rồi. Chúng ta dừng tại đây nhé"], ["It’s almost time to stop", "Hết giờ học rồi"], ["All right, that’s all for today", "Được rồi, hôm nay đến đây thôi"], ["We’ll continue working on this chapter next time", "Chúng ta sẽ tiếp tục bài học vào hôm sau nhé."], ["Remember your homework", "Nhớ làm bài tập về nhà các em nhé."], ["Prepare the next chapter for Thursday", "Chuẩn bị chương tiếp theo vào thứ Năm nhé"], ["See you again on Monday.", "Gặp các em vào thứ Hai nhé."], ["See you soon!", "Hẹn gặp lại các em nhé!"], ["Bye!", "Tạm biệt cả lớp."]]}, {"title": "Nhờ sự giúp đỡ", "subtitle": "Asking for help", "items": [["How did you get that answer?", "Làm sao mà bạn giải ra đáp án đó vậy?"], ["We have to apply the Pythagoras Theorem here", "Chúng ta phải áp dụng định lý Pythagoras ở đây"], ["Can you help me with the Math homework?", "Bạn hướng dẫn mình làm bài tập toán có được không?"], ["Can I have a pen, please?", "Cho mình mượn cây bút nhé?"], ["May I have a pen, please?", "Mình mượn một cây bút nhé?"], ["Can you give me a hand?", "Bạn giúp mình xíu nhé?"], ["Can you do me a favour?", "Bạn giúp mình một xíu nhé?"], ["Can I go to the restroom?", "Em xin phép đi vệ sinh ạ."], ["Can I change seats?", "Em đổi chỗ được không ạ?"], ["Would you mind speaking louder?", "Thầy/cô có thể nói to hơn không ạ?"], ["Could you explain it once more, please?", "Thầy/cô có thể giải thích phần đó một lần nữa được không ạ?"], ["When is the homework due?", "Khi nào thì phải nộp bài tập về nhà ạ?"], ["Excuse me, can I talk to you for a minute?", "Em có thể nói chuyện với thầy/cô trong 1 phút không ạ?"], ["Can you help me, please?", "Cô giúp em được không ạ?"]]}, {"title": "Giao tiếp khi hỏi học sinh về bài học", "subtitle": "Checking understanding", "items": [["Has everybody got a book?/ Does everybody have a book?", "Tất cả có sách hết chưa các em?"], ["Do you understand everything?", "Các em hiểu hết chưa nào?"], ["Are you sure?", "Em chắc chắn không?"], ["Do you agree with An?", "Em có đồng ý với bạn An không?"], ["Do you really think so?", "Em thực sự nghĩ vậy à?"], ["Can you all see?", "Em có hiểu hết không?"], ["Do you mind repeating what you said?", "Em nhắc lại những gì mình vừa nói được không?"], ["Can/Could you repeat that, please?", "Em vui lòng lặp lại 1 lần nữa nhé?"], ["Can/Could you say it again, please?", "Em có thể nhắc lại câu đó đi được không?"], ["Pardon me?", "Xin lỗi, cô/ thầy nghe chưa rõ"], ["How do you spell “(the word)”?", "Em đánh vần từ “……” như thế nào?"], ["What’s “(the word)” in English?", "Từ “ ………” trong Tiếng Anh có nghĩa là gì nào các em?"], ["What does “(the word)” mean?", "Từ “ ………” có nghĩa là gì?"], ["How do you pronounce “(the word)”?", "Các em phát âm từ “…………” như thế nào?"], ["Is this right or wrong, class?", "Cả lớp ơi, câu này đúng hay sai?"]]}, {"title": "Xin lỗi trong lớp", "subtitle": "Apologizing in class", "items": [["I’ll be back in the moment", "Thầy/cô sẽ quay lại sau một lát nhé."], ["I’ve made a mistake on the board", "Thầy/cô có lỗi nhỏ trên bảng"], ["I’m sorry, I didn’t notice it", "Xin lỗi các em, thầy/cô đã không để ý"]]}];
+let activeTopic = 0, query = "", hideTranslations = false, currentUtterance = null, playQueue = [], queueIndex = 0;
+const learned = new Set();
+const $ = id => document.getElementById(id);
+const allItems = topics.flatMap((t,ti)=>t.items.map((x,i)=>({en:x[0],vi:x[1],ti,i})));
+$("totalCount").textContent = allItems.length;
+function renderTopics(){
+ const el=$("topicList"); el.innerHTML="";
+ const all=document.createElement("button"); all.className="topic-btn"+(activeTopic===-1?" active":""); all.innerHTML='<span class="topic-num">★</span><span>Tất cả câu</span>';
+ all.onclick=()=>{activeTopic=-1;renderTopics();renderPhrases()};el.append(all);
+ topics.forEach((t,i)=>{const b=document.createElement("button");b.className="topic-btn"+(activeTopic===i?" active":"");b.innerHTML=`<span class="topic-num">${i+1}</span><span>${t.title}</span>`;b.onclick=()=>{activeTopic=i;renderTopics();renderPhrases()};el.append(b)});
+}
+function filteredItems(){
+ return allItems.filter(x=>(activeTopic===-1||x.ti===activeTopic)&&(!query||(x.en+" "+x.vi).toLocaleLowerCase("vi").includes(query.toLocaleLowerCase("vi"))));
+}
+function renderPhrases(){
+ const list=$("phraseList");list.innerHTML="";
+ const items=filteredItems();
+ $("topicTitle").textContent=activeTopic===-1?"Tất cả chủ đề":`Chủ đề ${activeTopic+1}. ${topics[activeTopic].title}`;
+ $("topicSubtitle").textContent=activeTopic===-1?`${items.length} câu phù hợp`:`${topics[activeTopic].subtitle} · ${items.length} câu`;
+ if(!items.length){list.innerHTML='<div class="empty">Không tìm thấy câu phù hợp. Thầy/cô thử từ khóa khác nhé.</div>';return}
+ items.forEach((x,n)=>{
+  const key=x.ti+"-"+x.i, card=document.createElement("article");card.className="phrase"+(learned.has(key)?" learned":"");
+  const viClass=hideTranslations?" style='display:none'":"";
+  card.innerHTML=`<div class="phrase-top"><div><p class="en">${escapeHTML(x.en)}</p><p class="vi"${viClass}>🇻🇳 ${escapeHTML(x.vi)}</p></div><div class="phrase-tools"><button class="icon-btn" title="Nghe câu tiếng Anh" aria-label="Nghe câu tiếng Anh">🔊 Nghe</button></div></div><label class="learn-check"><input type="checkbox" ${learned.has(key)?"checked":""}> Đã học câu này</label>`;
+  card.querySelector(".icon-btn").onclick=()=>speak(x.en);
+  card.querySelector("input").onchange=e=>{if(e.target.checked)learned.add(key);else learned.delete(key);card.classList.toggle("learned",e.target.checked);updateStats()};
+  list.append(card);
+ });
+}
+function escapeHTML(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function updateStats(){$("learnedCount").textContent=learned.size}
+function speak(text){
+ if(!("speechSynthesis" in window)){alert("Trình duyệt này chưa hỗ trợ đọc văn bản. Thầy/cô vui lòng dùng Chrome hoặc Edge.");return}
+ window.speechSynthesis.cancel();
+ const u=new SpeechSynthesisUtterance(text);u.lang=$("voice").value;u.rate=parseFloat($("speed").value);
+ const voices=window.speechSynthesis.getVoices();const prefix=u.lang.toLowerCase();
+ const v=voices.find(v=>v.lang.toLowerCase()===prefix)||voices.find(v=>v.lang.toLowerCase().startsWith(prefix.slice(0,2)));
+ if(v)u.voice=v;currentUtterance=u;window.speechSynthesis.speak(u);
+}
+function playNext(){if(queueIndex>=playQueue.length){playQueue=[];return}const phrase=playQueue[queueIndex++];const u=new SpeechSynthesisUtterance(phrase);u.lang=$("voice").value;u.rate=parseFloat($("speed").value);const voices=window.speechSynthesis.getVoices();const prefix=u.lang.toLowerCase();u.voice=voices.find(v=>v.lang.toLowerCase()===prefix)||voices.find(v=>v.lang.toLowerCase().startsWith(prefix.slice(0,2)))||null;u.onend=()=>setTimeout(playNext,250);u.onerror=()=>setTimeout(playNext,250);currentUtterance=u;window.speechSynthesis.speak(u)}
+$("playTopic").onclick=()=>{window.speechSynthesis.cancel();playQueue=filteredItems().map(x=>x.en);queueIndex=0;playNext()};
+$("stopAudio").onclick=()=>{window.speechSynthesis.cancel();playQueue=[];queueIndex=0};
+$("search").addEventListener("input",e=>{query=e.target.value.trim();renderPhrases()});
+$("toggleQuiz").onclick=()=>{hideTranslations=!hideTranslations;renderPhrases();$("quizAnswer").style.display="block";$("quizAnswer").textContent=hideTranslations?"Bản dịch tiếng Việt đã được ẩn trong danh sách. Nhấn lại nút để xem đáp án.":"Bản dịch tiếng Việt đã được hiển thị trở lại."};
+$("randomPhrase").onclick=()=>{const a=filteredItems();if(!a.length)return;const x=a[Math.floor(Math.random()*a.length)];$("quizAnswer").style.display="block";$("quizAnswer").innerHTML=`<strong>${escapeHTML(x.en)}</strong><br><span>${escapeHTML(x.vi)}</span><br><button class="btn" id="randomPlay" style="margin-top:8px">🔊 Nghe câu này</button>`;$("randomPlay").onclick=()=>speak(x.en)};
+renderTopics();renderPhrases();updateStats();
+</script>
+</body></html>
